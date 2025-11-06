@@ -1,0 +1,604 @@
+{
+	"info": {
+		"_postman_id": "java25-springboot40-demo",
+		"name": "Java 25 & Spring Boot 4.0 Demo",
+		"description": "Comprehensive API collection for testing Java 25 features (JEP 507, 505, 506, 508, 502, 513, 512, 511) and Spring Boot 4.0 features (Redis Observability, Actuator endpoints, etc.)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Java 25 Features",
+			"item": [
+				{
+					"name": "Pattern Matching (JEP 507)",
+					"item": [
+						{
+							"name": "Pattern - Positive Integer",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/patterns?input=42",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"patterns"
+									],
+									"query": [
+										{
+											"key": "input",
+											"value": "42",
+											"description": "Positive integer"
+										}
+									]
+								},
+								"description": "Tests primitive pattern matching with positive integer"
+							},
+							"response": []
+						},
+						{
+							"name": "Pattern - Negative Integer",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/patterns?input=-10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"patterns"
+									],
+									"query": [
+										{
+											"key": "input",
+											"value": "-10",
+											"description": "Negative integer"
+										}
+									]
+								},
+								"description": "Tests pattern matching with negative integer"
+							},
+							"response": []
+						},
+						{
+							"name": "Pattern - String",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/patterns?input=hello",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"patterns"
+									],
+									"query": [
+										{
+											"key": "input",
+											"value": "hello",
+											"description": "String input"
+										}
+									]
+								},
+								"description": "Tests pattern matching with string"
+							},
+							"response": []
+						}
+					],
+					"description": "Primitive Types in Patterns (Preview, JEP 507) - Extends instanceof & switch to primitives"
+				},
+				{
+					"name": "Flexible Constructors (JEP 513)",
+					"item": [
+						{
+							"name": "Constructor - Person",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/constructor?name=John&age=30&email=john@example.com",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"constructor"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "John",
+											"description": "Person name"
+										},
+										{
+											"key": "age",
+											"value": "30",
+											"description": "Person age"
+										},
+										{
+											"key": "email",
+											"value": "john@example.com",
+											"description": "Person email"
+										}
+									]
+								},
+								"description": "Tests flexible constructor bodies with validation before super() call"
+							},
+							"response": []
+						},
+						{
+							"name": "Constructor - Employee",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/constructor/employee?name=Jane&age=28&email=jane@example.com&empId=EMP001&dept=Engineering",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"constructor",
+										"employee"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "Jane",
+											"description": "Employee name"
+										},
+										{
+											"key": "age",
+											"value": "28",
+											"description": "Employee age"
+										},
+										{
+											"key": "email",
+											"value": "jane@example.com",
+											"description": "Employee email"
+										},
+										{
+											"key": "empId",
+											"value": "EMP001",
+											"description": "Employee ID"
+										},
+										{
+											"key": "dept",
+											"value": "Engineering",
+											"description": "Department"
+										}
+									]
+								},
+								"description": "Tests flexible constructor bodies with inheritance and validation"
+							},
+							"response": []
+						},
+						{
+							"name": "Constructor - Validation Error",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/constructor?name=&age=-5&email=invalid",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"constructor"
+									],
+									"query": [
+										{
+											"key": "name",
+											"value": "",
+											"description": "Empty name (should fail validation)"
+										},
+										{
+											"key": "age",
+											"value": "-5",
+											"description": "Negative age (should fail validation)"
+										},
+										{
+											"key": "email",
+											"value": "invalid",
+											"description": "Invalid email (should fail validation)"
+										}
+									]
+								},
+								"description": "Tests constructor validation error handling"
+							},
+							"response": []
+						}
+					],
+					"description": "Flexible Constructor Bodies (JEP 513) - Statements before super()/this() if no this reference"
+				},
+				{
+					"name": "Structured Concurrency (JEP 505)",
+					"item": [
+						{
+							"name": "Concurrency - Structured Tasks",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/concurrency",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"concurrency"
+									]
+								},
+								"description": "Tests Structured Concurrency (JEP 505) with Scoped Values (JEP 506). Demonstrates task groups as single units with auto-cancellation on failure."
+							},
+							"response": []
+						}
+					],
+					"description": "Structured Concurrency (Preview, JEP 505) - Treat task groups as single units with auto-cancellation"
+				},
+				{
+					"name": "Stable Values (JEP 502)",
+					"item": [
+						{
+							"name": "Stable - Gravity Calculation",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/stable/gravity?time=5.0",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"stable",
+										"gravity"
+									],
+									"query": [
+										{
+											"key": "time",
+											"value": "5.0",
+											"description": "Time in seconds"
+										}
+									]
+								},
+								"description": "Tests stable values with gravity constant (JEP 502)"
+							},
+							"response": []
+						},
+						{
+							"name": "Stable - Circle Area",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/stable/circle?radius=10.0",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"stable",
+										"circle"
+									],
+									"query": [
+										{
+											"key": "radius",
+											"value": "10.0",
+											"description": "Circle radius"
+										}
+									]
+								},
+								"description": "Tests stable values with PI constant (JEP 502)"
+							},
+							"response": []
+						},
+						{
+							"name": "Stable - API URL",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/stable/api?endpoint=/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"stable",
+										"api"
+									],
+									"query": [
+										{
+											"key": "endpoint",
+											"value": "/users",
+											"description": "API endpoint"
+										}
+									]
+								},
+								"description": "Tests stable values with API base URL constant (JEP 502)"
+							},
+							"response": []
+						},
+						{
+							"name": "Stable - Max Retries",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/stable/retries",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"stable",
+										"retries"
+									]
+								},
+								"description": "Tests stable values with max retries constant (JEP 502)"
+							},
+							"response": []
+						}
+					],
+					"description": "Stable Values (Preview, JEP 502) - Immutable objects as JVM constants"
+				},
+				{
+					"name": "Vector API (JEP 508)",
+					"item": [
+						{
+							"name": "Vector - Computation",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/vector",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vector"
+									]
+								},
+								"description": "Tests Vector API (JEP 508) with SIMD operations. Uses CPU vector registers for parallel processing."
+							},
+							"response": []
+						},
+						{
+							"name": "Vector - Performance",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/vector/performance",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"vector",
+										"performance"
+									]
+								},
+								"description": "Compares Vector API performance vs scalar computation (typically 2-4x faster)"
+							},
+							"response": []
+						}
+					],
+					"description": "Vector API (Incubator, JEP 508) - Vector ops for CPU SIMD (e.g., AVX, SSE)"
+				}
+			],
+			"description": "Java 25 language and core library features"
+		},
+		{
+			"name": "Spring Boot 4.0 Features",
+			"item": [
+				{
+					"name": "Redis Observability",
+					"item": [
+						{
+							"name": "Redis - Set Value",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "text/plain"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "myvalue"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/redis/mykey",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"redis",
+										"mykey"
+									]
+								},
+								"description": "Sets a value in Redis. Requires Redis to be running."
+							},
+							"response": []
+						},
+						{
+							"name": "Redis - Get Value",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/redis/mykey",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"redis",
+										"mykey"
+									]
+								},
+								"description": "Gets a value from Redis. Replace 'mykey' with the key you set."
+							},
+							"response": []
+						},
+						{
+							"name": "Redis - Info",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/redis/info",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"redis",
+										"info"
+									]
+								},
+								"description": "Returns information about Spring Boot 4.0 Redis observability features"
+							},
+							"response": []
+						}
+					],
+					"description": "Spring Boot 4.0 Redis Observability - Enhanced Micrometer metrics and tracing"
+				},
+				{
+					"name": "Actuator Endpoints",
+					"item": [
+						{
+							"name": "Actuator - Health",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/health",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"health"
+									]
+								},
+								"description": "Application health status"
+							},
+							"response": []
+						},
+						{
+							"name": "Actuator - Info",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/info",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"info"
+									]
+								},
+								"description": "Application information"
+							},
+							"response": []
+						},
+						{
+							"name": "Actuator - Metrics",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/metrics",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"metrics"
+									]
+								},
+								"description": "Application metrics list"
+							},
+							"response": []
+						},
+						{
+							"name": "Actuator - Redis Metrics (All)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/metrics?tag=name:spring.data.redis.*",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"metrics"
+									],
+									"query": [
+										{
+											"key": "tag",
+											"value": "name:spring.data.redis.*",
+											"description": "Filter Redis metrics"
+										}
+									]
+								},
+								"description": "Lists all Redis-related metrics. Redis metrics are included in the general metrics endpoint (not a separate /actuator/redis endpoint)."
+							},
+							"response": []
+						},
+						{
+							"name": "Actuator - Redis Connections Active",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/metrics/spring.data.redis.connections.active",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"metrics",
+										"spring.data.redis.connections.active"
+									]
+								},
+								"description": "Redis active connections metric (requires Redis to be running)"
+							},
+							"response": []
+						},
+						{
+							"name": "Actuator - Redis Command Execution Duration",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/actuator/metrics/spring.data.redis.command.execution.duration",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"actuator",
+										"metrics",
+										"spring.data.redis.command.execution.duration"
+									]
+								},
+								"description": "Redis command execution duration (requires Redis operations to be performed)"
+							},
+							"response": []
+						}
+					],
+					"description": "Spring Boot Actuator endpoints for monitoring and observability"
+				}
+			],
+			"description": "Spring Boot 4.0 RC1 features and enhancements"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+

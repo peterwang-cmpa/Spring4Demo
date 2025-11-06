@@ -1,0 +1,34 @@
+demo:
+  name: Java25Demo
+  port: 8080
+
+server:
+  port: ${demo.port:8080}
+
+# Spring Boot 4.0: Redis Observability
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    # Optional: Redis cluster/sentinel config
+
+# Spring Boot 4.0: Actuator - Enhanced Redis observability
+# Note: Redis metrics are available through /actuator/metrics (not a dedicated /actuator/redis endpoint)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    # Redis metrics are automatically included when Redis is configured
+    tags:
+      application: ${spring.application.name:java25-springboot40-demo}
+
+# JVM Flags for Java 25 features
+# Compact Object Headers (JEP 519): -XX:+UseCompactObjectHeaders
+# Enable via JAVA_OPTS or application properties
+
+

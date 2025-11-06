@@ -1,0 +1,14 @@
+C:\git\Spring4Demo\src\main\java\com\example\demo\config\AppConfig.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\config\DemoProps.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\ConcurrencyController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\ConstructorController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\PatternController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\RedisController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\StableValueController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\controller\VectorController.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\DemoApplication.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\model\Employee.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\model\Person.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\service\ComputeService.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\service\StableValueService.java
+C:\git\Spring4Demo\src\main\java\com\example\demo\util\ShutdownOnFailureScope.java
